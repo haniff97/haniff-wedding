@@ -1,19 +1,17 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React from "react";
 import Image from "next/image";
 import { Music, Volume2, VolumeX } from "lucide-react";
 
 interface AudioPlayerProps {
   isPlaying: boolean;
   onTogglePlay: () => void;
-  audioRef: React.RefObject<HTMLAudioElement | null>;
 }
 
 export default function AudioPlayer({
   isPlaying,
   onTogglePlay,
-  audioRef,
 }: AudioPlayerProps) {
   return (
     <>
@@ -28,9 +26,8 @@ export default function AudioPlayer({
               src="/images/vinyl_player.webp"
               alt="Vinyl Record Player"
               fill
-              className={`object-contain transition-all ${
-                isPlaying ? "animate-spin-slow" : ""
-              }`}
+              className={`object-contain transition-all ${isPlaying ? "animate-spin-slow" : ""
+                }`}
             />
           </div>
 
@@ -58,11 +55,10 @@ export default function AudioPlayer({
         <button
           onClick={onTogglePlay}
           title={isPlaying ? "Senyapkan muzik" : "Mainkan muzik"}
-          className={`p-3.5 rounded-full shadow-xl transition-all duration-300 flex items-center justify-center ${
-            isPlaying
+          className={`p-3.5 rounded-full shadow-xl transition-all duration-300 flex items-center justify-center ${isPlaying
               ? "bg-[#A62053] text-white animate-pulse"
               : "bg-white text-[#A62053] border-2 border-[#A62053]"
-          }`}
+            }`}
         >
           {isPlaying ? (
             <Volume2 className="w-5 h-5" />
